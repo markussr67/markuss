@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> Ķeršanas spēle </title>
+</head>
+
+<body>
+   
+    <canvas id="lapa" width="1900" height="923" style="border:1px solid rgb(0, 0, 0);"></canvas>
+    <script>
+        //no dokumenta bus atlasita dokumenta lapa
+        const canvas = document.getElementById('lapa');
+        const ctx = canvas.getContext("2d");
+        //tiks atlasits grozss uz x ass cenra
+        let grozaX = 300;
+        const grozaPlatums = 160;
+        const grozaAugstums = 160;
+        //veidos bumbu
+        //liekam width 2x bumbas radiusu lai bumba raditos lapa
+        let bumbasX = Math.random() * (canvas.width - 20);
+        let bumbasY = 0;
+        const bumbasRadiuss = 120;
+        let punkti = 0;
+        function zimet() {
+            //ieprieksejais zimejums izdzesas vai ari visu un bus pieejmas jauns zimejums
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+           const fons = new Image();
+            fons.src = "https://majaskafejnicas.lv/app/uploads/2025/06/Mana-ideala-pica_2-1-850x590.jpeg";
+            ctx.drawImage( fons, 0, 0, 1900, 923,);
+
+            // groza zīmēšana
+            //nosaka aizpildijuma krasa
+            ctx.font = "40px Arial";
+            ctx.fillText("Apēstās picas:" + punkti, 800, 100);
+            const grozaAttels = new Image();
+            grozaAttels.src ="67.jpeg";
+            ctx.drawImage(grozaAttels, grozaX, canvas.height - grozaAugstums, grozaPlatums, grozaAugstums);
+            //groza izmeri
+            //bumbu zīmēšana
+            const bumbasAttels = new Image();
+            bumbasAttels.src = "https://static.vecteezy.com/system/resources/previews/019/606/530/non_2x/pizza-graphic-clipart-design-free-png.png";
+            ctx.drawImage(bumbasAttels, bumbasX, bumbasY, bumbasRadiuss, bumbasRadiuss);
+            
+
+
+
+        }
+        function parzimetBumbu() {
+            bumbasY = 0;
+            bumbasX = Math.random() * (canvas.width - 12) + 10;
+        }
+        function atjaunot() 
+        {
+            bumbasY += 8; //bumba krīt uz leju ik pa 2 pikseļiem
+            if (bumbasY > canvas.height) {
+                parzimetBumbu();
+                return;
+            }
+                                if (bumbasY > canvas.height - grozaAugstums - bumbasRadiuss &&
+bumbasY < canvas.height - grozaAugstums &&
+bumbasX + bumbasRadiuss > grozaX &&
+bumbasX < grozaX + grozaPlatums) 
+                    {
+                        parzimetBumbu();
+                        punkti = punkti + 1;
+                    }
+
+        }
+
+        //kad noospiedīs taustiņu arrow left tad mēs pabīdīsim grozu pa 30 pikseļiem
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowLeft") {
+                grozaX -= 60;
+                if (grozaX < 30) grozaX = 0;
+                //šī funkcija noklausās kad lietotajs nospiež taustiņu un atbilstoši reaģē
+            }
+            if (event.key === "ArrowRight") {
+                grozaX += 60;
+                if (grozaX + grozaPlatums > canvas.width) {
+                    grozaX = canvas.width - grozaPlatums;
+                }
+            }
+        });
+        function bezgaligiAtkartot() 
+        {
+            //funkcija atkārtojas bezgaligi daudz reizes
+            atjaunot();
+            zimet();
+            requestAnimationFrame(bezgaligiAtkartot);
+        }
+
+        bezgaligiAtkartot();
+
+    
+        
+
+
+    </script>
+    <script>src= "script.js"</script>
+</body>
+
+</html>
